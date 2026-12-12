@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>TOS Tier Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <header>
+    <nav>
+      <svg style="width: 36px; height: 38px" viewBox="0 0 36 38">
+        <path fill="#7951ee" d="M1 26l17-9 17 9-17 10z" />
+        <path
+          fill="#a181ff"
+          stroke="#15161f"
+          stroke-width="2"
+          d="M0 19L18 9l18 10-18 10z"
+        />
+        <path
+          fill="#d2bfff"
+          stroke="#15161f"
+          stroke-width="2"
+          d="M0 11L18 1l18 10-18 10z"
+        /></svg
+      ><strong>TOS <span>Tier Studio</span></strong>
+      <div class="grow"></div>
+      <small id="saved" class="flex hide"></small>
+      <div class="line hide"></div>
+      <button class="plain" id="help" title="Help" data-i="help"></button
+      ><button class="primary" id="exportBtn" data-i="download">
+        Export PNG
+      </button>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <div class="flex toolbar">
+        <h2>Tier List</h2>
+        <span id="count" class="badge"></span>
+        <div class="grow"></div>
+        <button class="plain" id="undo" title="Undo" data-i="undo"></button
+        ><button class="plain" id="redo" title="Redo" data-i="redo"></button>
+        <div class="line"></div>
+        <button id="clearBtn" class="plain" data-i="trash" title="Clear board">
+          <span class="hide">Clear board</span>
+        </button>
+      </div>
+      <div id="board"></div>
+      <button class="add" id="addRow" data-i="plus">Add tier</button
+      ><small class="flex" id="hint" data-i="hand"
+        >Drag a card into a tier or tap it to choose a tier.</small
+      >
+    <p><a href="https://github.com/3FE0D0/tos-tier-list">Source code on GitHub</a></p></section>
+    <aside>
+      <div class="flex">
+        <h2 class="flex" data-i="grid">Card Library</h2>
+        <div class="grow"></div>
+        <button
+          class="plain"
+          aria-expanded="true"
+          aria-controls="filters"
+          id="toggleFilters"
+        >
+          Filters ▴</button
+        ><button
+          id="upload"
+          class="plain"
+          title="Upload images"
+          data-i="upload"
+        ></button
+        ><input hidden type="file" multiple accept="image/*" id="files" />
+      </div>
+      <div class="field" data-i="search">
+        <input type="search" placeholder="Search by name or ID" id="query" />
+      </div>
+      <div id="filters">
+        <div>
+          <div class="groupTitle">Attribute</div>
+          <div
+            class="chips"
+            role="group"
+            aria-label="Attribute"
+            id="attribute"
+          ></div>
+        </div>
+        <div>
+          <div class="groupTitle">Race</div>
+          <div class="chips" role="group" aria-label="Race" id="race"></div>
+        </div>
+        <div>
+          <div class="groupTitle">Rarity</div>
+          <div class="chips" role="group" aria-label="Rarity" id="rarity"></div>
+        </div>
+        <div>
+          <div class="groupTitle" id="collabTitle">Collaboration</div>
+          <div class="chips" role="group" aria-labelledby="collabTitle" id="collab"></div>
+        </div>
+        <div class="dates">
+          <label
+            >Year<select id="year">
+              <option value="">All</option>
+            </select></label
+          ><label
+            >Version<select id="version">
+              <option value="">All</option>
+            </select></label
+          >
+        </div>
+      </div>
+      <div class="flex sortbar">
+        <small class="grow" id="results" aria-live="polite"></small>
+        <button id="resetFilters" class="plain">Reset filters</button>
+        <select id="sort" aria-label="Sort cards">
+          <option>ID</option>
+          <option>Attribute</option>
+          <option>Race</option>
+          <option>Rarity</option>
+          <option>Name</option>
+          <option>My uploads</option>
+        </select>
+        <button id="direction" aria-label="Change sort direction">↓</button>
+      </div>
+      <div id="grid"></div>
+    </aside>
+  </main>
+  <dialog id="modal"></dialog>
+  <div id="toast"></div>
+  <script>
+    const cards = {};
+  </script>
+  <script defer src="assets/cards0.js"></script>
+  <script defer src="assets/cards400.js"></script>
+  <script defer src="assets/cards800.js"></script>
+  <script defer src="assets/cards1200.js"></script>
+  <script defer src="assets/cards1600.js"></script>
+  <script defer src="assets/cards2000.js"></script>
+  <script defer src="assets/cards2400.js"></script>
+  <script defer src="assets/cards2800.js"></script>
+  <script defer src="assets/cards3200.js"></script>
+  <script defer src="assets/cards3600.js"></script>
+  <script defer src="assets/cards4000.js"></script>
+  <script defer src="assets/cards4400.js"></script>
+  <script defer src="characters.js"></script>
+  <script defer src="config.js"></script>
+  <script defer src="app.js"></script>
+</html>
